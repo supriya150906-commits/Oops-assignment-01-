@@ -1,0 +1,66 @@
+import java.util.*;
+
+class Event {
+    String name;
+    String date;
+    int availableTickets;
+    double price;
+
+    Event(String name, String date, int availableTickets, double price) {
+        this.name = name;
+        this.date = date;
+        this.availableTickets = availableTickets;
+        this.price = price;
+    }
+
+    void showDetails() {
+        System.out.println("Event: " + name + " | Date: " + date + 
+                           " | Tickets: " + availableTickets + 
+                           " | Price: $" + price);
+    }
+
+    boolean bookTicket(int qty) {
+        if (qty <= availableTickets) {
+            availableTickets -= qty;
+            System.out.println(qty + " ticket(s) booked successfully!");
+            return true;
+        } else {
+            System.out.println("Not enough tickets available.");
+            return false;
+        }
+    }
+}
+
+class TicketBookingSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        Event concert = new Event("Music Concert", "25-Aug-2025", 50, 500.0);
+        Event match = new Event("Football Match", "28-Aug-2025", 100, 300.0);
+
+        List<Event> events = Arrays.asList(concert, match);
+
+        System.out.println("Welcome to Event Ticket Booking System!");
+        for (int i = 0; i < events.size(); i++) {
+            System.out.print((i+1) + ". ");
+            events.get(i).showDetails();
+        }
+
+        System.out.print("Choose event number: ");
+        int choice = sc.nextInt();
+        System.out.print("Enter number of tickets: ");
+        int qty = sc.nextInt();
+
+        if (choice > 0 && choice <= events.size()) {
+            Event selected = events.get(choice-1);
+            if (selected.bookTicket(qty)) {
+                double total = qty * selected.price;
+                System.out.println("Total Amount: $" + total);
+                System.out.println("Booking Confirmed ✅");
+            }
+        } else {
+            System.out.println("Invalid choice!");
+        }
+        sc.close();
+    }
+}
